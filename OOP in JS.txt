@@ -1,0 +1,350 @@
+		Object-Oriented Programming In Javascript
+
+  Section_01-Getting Started
+
+Q1: What is OOP?
+Ans: OOP is a programming paradigm or style of programming that is centered
+around objects rather than functions.
+i. OOP is not a programming language or tool. It's a style of programming.
+
+ii. programming languages that support object oriented programming, such as
+C#, Java, Ruby, Python, JavaScript, and more.
+
+iii. popular frameworks actually designed with object oriented programming
+concepts in mind. Angular is an example of these frameworks.
+
+
+
+Q2: What is 4 Pillars of OOP?
+Ans: The four core concepts in object-oriented programming are
+encapsulation, abstraction, inheritance, and polymorphism.
+
+NOTE: Before OOP, we had procedural programming, that divided a program into a set of functions.
+
+Q3: What is encapsulation?
+Ans: In OOP we combine a group of related variables and functions into a unit.
+We call that unit an object. So in object-oriented programming you group related
+variables, and functions that operate on them into objects. And this is what we
+call encapsulation.
+
+Example of Encapsulation:
+let employee = {
+baseSalary: 30_000,
+overtime: 10,
+rate: 20,
+getWage: function() {
+	return this.baseSalary + (this.overtime *this.rate);
+  }
+}
+
+employee.getWage();
+
+Q4: What is abstraction?
+Ans: In abstraction we hide some of the properties and methods from the
+outside, and this gives us a couple benefits.
+
+i. First(simpler interface), is that we'll make the interface of those objects simpler,
+using and understanding an object with a few properties and methods
+is easier than an object with several properties and methods.
+
+ii. The second benefit is that with abstraction it helps us reduce the impact of change.
+
+Q5: What is Inheritance?
+Ans: Inheritance is a mechanism that allows you to eliminate redundant code.
+
+Q6: What is Poloymorphism?
+Ans:Poly means many, morph means form. So poly morphism means many forms.
+In object-oriented programming, polymorphism is a technique that allows you to
+get rid of long if and l's or switch and case statements.
+
+	here are the benefits of object-oriented programming.
+(a) Encapsulation -> group related variables and functions together + Reduce Complexity + increase reuseability.
+(b) Abstraction   -> Reduce Complexity + Isolate impact of changes
+(c) Inheritance   -> Eliminate redundant code
+(d) Polymorphism  -> Refactor ugly switch/case statements
+
+
+
+
+	Section_02-Objects
+
+JavaScript is all about objects, so in order to learn object-oriented programming,
+first you need to have a good understanding of objects.
+
+Q1: Object Literals?
+Ans: Here I'm using object literal syntax.
+So these curly braces{}, we refer to them as object literal syntax.
+	const circle = {};
+
+An object in JavaScript is essentially a collection of key value pairs.
+so, object literal is a simple way to define an object. But we can also
+define objects using factories and constructors.
+
+Q2: Factories function?
+Ans: To create another circle object we have to duplicate all this code.
+const circle = {
+  radius: 1,
+  location: {
+    x: 1,
+    y: 1,
+  },
+  draw: function () {
+    console.log("Draw");
+  },
+};
+
+But this can be a problem if we have duplicated draw methods.
+so if there is a bug in this method you have to come back and fix it in multiple places.
+
+Note: If an object has one or more methods, we say that object has behavior.
+
+So, we can use factory function.
+Def: A factory function is a design pattern where a function creates and returns a new object.
+In JavaScript is any function that creates and returns a new object without using the new keyword or classes is a Factory function.
+
+function createCircle(radius) {
+  return {
+    radius,
+    draw: function () {
+      console.log("Draw in factory function");
+    },
+  };
+}
+
+const circle = createCircle(1);
+circle.draw();
+
+
+Q3: Constructor function?
+Ans: Another way to create an object using a constructor function.
+A constructor function in JavaScript is a special function used as a blueprint
+to create and initialize multiple objects with similar properties and methods.
+They are invoked using the new keyword and utilize the this keyword to assign
+properties to the newly created instance.
+
+In constructor function the first letter should be uppercase.
+example:
+// Constructor Function
+function Circle(radius) {
+  this.radius = radius;
+  this.draw = function () {
+    console.log("Draw in constructor function");
+  };
+}
+
+const another = new Circle(1);
+another.draw();
+
+Q4: What is constructor property in every object?
+Ans: Every object in JavaScript has a property called constructor and
+that references the function that was used to construct or create an object.
+
+Note: When we create an object using the object literal syntax, internally
+the JavaScript engine uses this constructor function.
+
+In JavaScript we have a few other built in constructors, for example we
+have string for creating strings, but quite often we use string literals('', "", ``).
+We also have a boolean, number etc.
+
+So, in js Every object has a constructor property, and that references the
+function that was used to create that object.
+
+
+Q5:Functions are Objects?
+Ans: In JavaScript, functions are objects.
+we have another built in constructor called we have another built in constructor
+called function. And when we declare a function using this syntax(constructor function syntax 'function Circle(radius){') internally
+JavaScript engine will use this function constructor to create this object.
+
+Circle.call({}, 1);
+Circle.apply({}, [1]);
+
+So this is the takeaway, in JavaScript,functions are objects.
+
+Q6: Value vs Reference Types?
+Ans: In JavaScript we have two categories of types.
+i. value types || primitives   
+e.g; number, string, boolean, symbol, undefined and null.
+
+ii. reference types || non-primitives
+e.g; objects, functions, and arrays.
+
+So when we work with primitives. what I want you to note here,
+is that x and y are two independent variables.
+let x = 10;
+let y = x;
+x = 20;
+
+They are completely independent of each other.
+
+So when we work with non-primitives.
+let x = {value: 10};
+let y = x;
+x.value = 20;
+
+So this is the takeaway. When we use an object, that object is not stored
+in this variable. That object is stored somewhere else in the memory, and
+the address of that memory location is stored inside that memory variable.
+So then when we copy x into y, it's the address or the reference that is
+copied. In other words, both x and y are pointing to the same,object in memory.
+	Primitives are copied by their value
+	reference types or objects are copied by their reference
+
+Q7: Adding/Removing Properties?
+Ans: Objects in JavaScript are dynamic. That means, after you create them
+we can add extra properties in them and delete some properties.
+
+instead of dot notation(circle.location = {x: 1}) we also have another notation
+for accessing properties, that is bracket notation(circle['location']= {x: 1}).
+The dot notation is simpler, and less verbose then brackett notation,but this
+brackett notation is also useful in certain scenarios.
+For example, when you want to dynamically access a property name.
+e.g: 
+	const propertyName = 'location';
+	circle[propertyName] = {x:1};
+
+Another use case for using the bracket notation,is when you are using the property names that are not valid identifiers.
+e.g:
+	const propertyName = 'center-location';
+	circle.center-location = {x:1}; //not valid identifiers
+	circle[propertyName] = {x:1}; 
+
+we can also delete a property from an existing object.
+	delete circle.location;
+
+Q8: Enumerating Properties?
+Ans: Sometimes you need to iterate over, or enumerate properties in an object.
+We can do that using the for in loop. So,
+for(let key in circle){
+if(typeof circle[key]);
+}
+
+There is another approach to get all the keys in an object
+const keys = Object.keys(circle);
+console.log(keys);
+
+another approach to find property or method exist or not.
+if('radius' in circle)
+	console.log('circle has a radius.')
+
+So remember to enumerate all the members in an object you can use the for in loop to get all the keys,
+and an object use object.keys to check for the existence of a property or a method in an object, use the in operator.
+
+Q9: explain Abstraction!
+Ans: Issues without Abstraction is all the properties and complexities are not hide from client.
+e.g: 
+	function Circle(radius) {
+		this.radius = radius;
+		this.defaultLocation = {x:0, y:0};
+
+		this.computeOptimumLocation = function(factor){
+			// somelogic
+}
+
+		this.draw = function(){
+	this.computeOptimumLocation(0.1);
+	console.log('draw');
+};
+}
+
+const circle = new Circle(10);
+circle.draw();
+
+Abstraction means we should hide the details and complexity and show or expose only the
+essentials.
+
+Private Properties and Methods in a object?
+So how do we implement abstraction here?
+
+So earlier you learned that this references that new circle object.
+Now what happens if I declare a local variable in this circle function?
+
+by the same token, we can convert this method to a private method by declare
+a local variable. instead of this we use let keyword.
+
+function Circle(radius) {
+  this.radius = radius;
+  let defaultLocation = { x: 0, y: 0 };
+
+  let computeOptimumLocation = function (factor) {
+    // somelogic
+  };
+
+  this.draw = function () {
+    computeOptimumLocation(0.1);
+    console.log("draw");
+  };
+}
+
+we basically replace this with let, if you access the members of the circle object
+you only see draw and radius, so the public interface of this object is simpler,
+it's easier to work with, and this will also prevent issues later down the road.
+
+Q10: What is closure?
+Ans: These variables accessible in draw method work because in JavaScript we have concept of closure.
+So, A closure in JavaScript is the combination of a function bundled together (enclosed) with references
+to its surrounding state (its lexical environment).
+
+Q11: What is lexical environment?
+Ans: A lexical environment is an internal JavaScript mechanism used to
+manage the scope of variables and functions based on their physical location
+(where the code is written) in the source code.
+
+Q12: What is Getters and Setters?
+Ans: So in the last lecture, we converted these two members to private members.
+Now more accurately, these are not private members, of the circle object, because technically they are not inside of a
+circle object, there are local variables that we have defined inside of this circle function, but from an object-oriented
+point of view, we can refer to them as private members of the circle object.
+
+Getter is a function that is used to read a property and it's read only property.
+e.g:
+Object.defineproperty(this, 'defaultLocation', {
+	get: function() {
+		return defaultLocation;
+}
+});
+
+So, Getter is read only property. Now if you want to set the value of this property from the outside.
+we define a setter.So in this object:
+Object.defineproperty(this, 'defaultLocation', {
+	get: function() {
+		return defaultLocation;
+}
+});
+
+we add another key value pair, the key is set which is a special key word, and the value is a function.
+
+Object.defineproperty(this, 'defaultLocation', {
+	get: function() {
+		return defaultLocation;
+},
+
+	set: function(value){
+	  if(!value.x || !value.y)
+		throw new Error('Invalid location.');
+
+		defaultLocation = value;
+}
+});
+}
+
+So to recap use object.define property to define getters, and/or setters.
+
+
+
+
+ 
+
+
+
+
+
+
+
+
+
+
+
+
+
+
